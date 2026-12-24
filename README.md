@@ -11,10 +11,6 @@ Cloud Computing · AWS · Virtualization · Cloud Security
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge)](https://www.linkedin.com/in/imvishalkrsingh/)
 [![Email](https://img.shields.io/badge/Email-Write-ea4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vishalkumarsingh162@gmail.com)
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/preview/light.jpg">
-  <img src="assets/preview/dark.jpg" alt="Home page of Prof. Vishal Singh's portfolio" width="900">
-</picture>
 
 </div>
 
