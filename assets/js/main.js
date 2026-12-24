@@ -1,72 +1,30 @@
-/*==================== LOADER ====================*/
-window.addEventListener('load', () => {
-  const loader = document.querySelector('.loader-wrapper');
-  setTimeout(() => {
-    loader.classList.add('fade-out');
-  }, 1000);
-});
+const menu = document.getElementById('menu')
+const toggle = document.getElementById('toggle')
+const setMenu = open => { menu.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open) }
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')))
+menu.addEventListener('click', () => setMenu(false))
 
-/*==================== DARK LIGHT THEME ====================*/
-const themeButton = document.getElementById('theme-button')
-const darkTheme = 'dark-theme'
-const iconTheme = 'uil-sun'
+if ('IntersectionObserver' in window) {
+  const show = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) { i.target.classList.add('in'); show.unobserve(i.target) }
+  }))
+  document.querySelectorAll('.card, .gallery figure').forEach(el => { el.classList.add('reveal'); show.observe(el) })
 
-// Previously selected topic (if user selected)
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
-
-// We obtain the current theme that the interface has by validating the dark-theme class
-const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
-
-// We validate if the user previously chose a topic
-if (selectedTheme) {
-  // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
-  document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-  themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
+  const links = [...menu.querySelectorAll('a')]
+  const spy = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + i.target.id))
+  }), { rootMargin: '-40% 0px -55% 0px' })
+  document.querySelectorAll('main section').forEach(s => spy.observe(s))
 }
 
-// Activate / deactivate the theme manually with the button
+const themeButton = document.getElementById('theme')
+const applyTheme = mode => {
+  document.documentElement.dataset.theme = mode
+  themeButton.querySelector('i').className = 'fa-solid fa-' + (mode === 'light' ? 'moon' : 'sun')
+}
+applyTheme(document.documentElement.dataset.theme || 'dark')
 themeButton.addEventListener('click', () => {
-    // Add or remove the dark / icon theme
-    document.body.classList.toggle(darkTheme)
-    themeButton.classList.toggle(iconTheme)
-    // We save the theme and the current icon that the user chose
-    localStorage.setItem('selected-theme', getCurrentTheme())
-    localStorage.setItem('selected-icon', getCurrentIcon())
+  const mode = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+  applyTheme(mode)
+  try { localStorage.setItem('theme', mode) } catch (e) {}
 })
-
-/*==================== SCROLL REVEAL ANIMATION ====================*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 2500,
-    delay: 400,
-    // reset: true
-})
-
-sr.reveal(`.home_data, .home_img, .about_img, .about_data, .skills_content, .qualification_content, .portfolio_content, .contact_content`, {interval: 100})
-
-/*==================== CURSOR ANIMATION ====================*/
-const cursor = document.createElement('div');
-cursor.className = 'cursor';
-document.body.appendChild(cursor);
-
-const cursorInner = document.createElement('div');
-cursorInner.className = 'cursor-inner';
-document.body.appendChild(cursorInner);
-
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-    cursorInner.style.left = e.clientX + 'px';
-    cursorInner.style.top = e.clientY + 'px';
-});
-
-/*==================== TYPING ANIMATION ====================*/
-const typed = new Typed('.typed', {
-    strings: ['Mern Stack Developer', 'Web Developer', 'Cloud Computing Enthusiast'],
-    typeSpeed: 100,
-    backSpeed: 60,
-    loop: true
-}); 
